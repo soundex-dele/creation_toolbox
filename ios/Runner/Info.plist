@@ -47,5 +47,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>需要访问相册以上传文件</string>
+	<key>NSDocumentPickerUsageDescription</key>
+	<string>需要访问文件以上传</string>
 </dict>
 </plist>

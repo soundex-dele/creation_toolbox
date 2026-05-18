@@ -40,13 +40,13 @@ class FileService {
     return dir;
   }
 
-  Future<File> createDirectory(String projectPath, String name) async {
+  Future<Directory> createDirectory(String projectPath, String name) async {
     final dir = Directory(p.join(projectsRoot, projectPath, name));
     if (await dir.exists()) {
       throw ConflictException('Directory already exists: $name');
     }
     await dir.create(recursive: true);
-    return dir as File;
+    return dir;
   }
 
   Future<void> deleteItem(String path) async {

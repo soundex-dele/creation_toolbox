@@ -50,7 +50,7 @@ class ApiService {
   }
 
   Future<void> uploadFile(String projectPath, String filename, List<int> bytes) async {
-    final request = http.Request('POST', Uri.parse('$baseUrl/api/files/$projectPath'));
+    final request = http.Request('POST', Uri.parse('$baseUrl/api/files/${Uri.encodeComponent(projectPath)}'));
     request.headers['Content-Type'] = 'application/octet-stream';
     request.headers['X-File-Name'] = filename;
     request.bodyBytes = bytes;
@@ -59,6 +59,18 @@ class ApiService {
 
     if (response.statusCode != 200 && response.statusCode != 201) {
       throw ApiException('Failed to upload file: ${response.statusCode}');
+    }
+  }
+
+  Future<void> createDirectory(String projectPath, String name) async {
+    final response = await _client.post(
+      Uri.parse('$baseUrl/api/files/${Uri.encodeComponent(projectPath)}'),
+      headers: {'Content-Type': 'application/json'},
+      body: json.encode({'name': name, 'isDirectory': true}),
+    );
+
+    if (response.statusCode != 200 && response.statusCode != 201) {
+      throw ApiException('Failed to create directory: ${response.statusCode}');
     }
   }
 
@@ -81,6 +93,18 @@ class ApiService {
 
     if (response.statusCode != 200) {
       throw ApiException('Failed to rename: ${response.statusCode}');
+    }
+  }
+
+  Future<List<int>> downloadFile(String path) async {
+    final response = await _client.get(
+      Uri.parse('$baseUrl/api/files/${Uri.encodeComponent(path)}'),
+    );
+
+    if (response.statusCode == 200) {
+      return response.bodyBytes;
+    } else {
+      throw ApiException('Failed to download file: ${response.statusCode}');
     }
   }
 

@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/api_service.dart';
 import '../state/connection_state.dart';
 import '../state/project_state.dart';
-import 'projects_page.dart';
+import 'main_page.dart';
 
 class ConnectionPage extends ConsumerStatefulWidget {
   const ConnectionPage({super.key});
@@ -61,7 +61,7 @@ class _ConnectionPageState extends ConsumerState<ConnectionPage> {
 
       if (mounted) {
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const ProjectsPage()),
+          MaterialPageRoute(builder: (_) => const MainPage()),
         );
       }
     } catch (e) {
